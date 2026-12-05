@@ -1,0 +1,683 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f3ede2;
+  --paper-elevated: #faf6ee;
+  --paper-warm: #e8dfd1;
+  --ink: #161a24;
+  --ink-deep: #0e1118;
+  --ink-muted: #555c6e;
+  --cobalt: #4a638d;
+  --cobalt-soft: #758fb8;
+  --ember: #d96838;
+  --amber: #e29b3b;
+  --hairline-light: rgba(22, 26, 36, 0.11);
+  --hairline-dark: rgba(250, 246, 238, 0.14);
+
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "General Sans", "Outfit", -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+    background-color: var(--paper);
+    color: var(--ink);
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: clamp(16px, 1.1vw, 18px);
+    line-height: 1.55;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cobalt);
+    outline-offset: 4px;
+  }
+}
+
+.font-serif-kumo {
+  font-family: var(--font-serif);
+}
+
+.font-serif-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-display-sans {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.surface-paper {
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+.surface-cel-dark {
+  background-color: var(--ink-deep);
+  color: var(--paper-elevated);
+}
+
+/* Authentic Kumo Cel-Paper Horizontal Scanline Weave */
+.kumo-paper-texture {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(22, 26, 36, 0.035) 0px,
+    rgba(22, 26, 36, 0.035) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+/* Soft Sunlit Atmospheric Glow on Paper Canvas */
+.kumo-ambient-aura {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(45% 42% at 78% 22%, rgba(226, 155, 59, 0.16), transparent 72%),
+    radial-gradient(48% 48% at 20% 72%, rgba(74, 99, 141, 0.14), transparent 72%),
+    radial-gradient(36% 36% at 50% 45%, rgba(217, 104, 56, 0.1), transparent 70%);
+  filter: blur(36px);
+  pointer-events: none;
+}
+
+/* Subtle 35mm Cel Film Grain */
+.cinema-film-grain {
+  position: fixed;
+  inset: -35%;
+  width: 170%;
+  height: 170%;
+  pointer-events: none;
+  z-index: 65;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grainShift 0.9s steps(3) infinite;
+}
+
+@keyframes grainShift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  33% {
+    transform: translate3d(-1.2%, 0.8%, 0);
+  }
+  66% {
+    transform: translate3d(0.8%, -1.2%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Continuous Hero Cinema Ambient Motion (never frozen like a still JPEG) */
+@keyframes heroSkyBreathe {
+  0% {
+    transform: translate3d(-1.2%, 0.6%, 0) scale(1.03);
+  }
+  50% {
+    transform: translate3d(1.1%, -0.8%, 0) scale(1.065);
+  }
+  100% {
+    transform: translate3d(-0.8%, 0.9%, 0) scale(1.04);
+  }
+}
+
+@keyframes heroCloudFloatL {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0) scale(1.02);
+  }
+  50% {
+    transform: translate3d(-12px, -8px, 0) scale(1.05);
+  }
+}
+
+@keyframes heroCloudFloatR {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0) scale(1.02);
+  }
+  50% {
+    transform: translate3d(12px, 6px, 0) scale(1.05);
+  }
+}
+
+@keyframes sunbeamSweep {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: translate3d(-3%, -2%, 0) rotate(-14deg) scale(1);
+  }
+  50% {
+    opacity: 0.52;
+    transform: translate3d(3%, 1.5%, 0) rotate(-11deg) scale(1.06);
+  }
+}
+
+@keyframes monitorPulse {
+  0%,
+  100% {
+    opacity: 0.26;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.04);
+  }
+}
+
+.hero-ambient-breathe {
+  animation: heroSkyBreathe 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.hero-cloud-float-l {
+  animation: heroCloudFloatL 9s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-cloud-float-r {
+  animation: heroCloudFloatR 10.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-sunbeam-sweep {
+  animation: sunbeamSweep 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-monitor-pulse {
+  animation: monitorPulse 3.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Word Mask Entrance — crisp, immediate legibility at every frame */
+.kumo-word-wrap {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.kumo-word-inner {
+  display: inline-block;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  animation: kumoWordRise 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+@keyframes kumoWordRise {
+  0% {
+    opacity: 0.72;
+    transform: translate3d(0, 28%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Manifesto Kinetic Word Reveal */
+.statement-word {
+  display: inline-block;
+  opacity: 0.14;
+  transform: translate3d(0, 18px, 0) rotateX(18deg);
+  filter: blur(5px);
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.4s ease;
+  will-change: opacity, transform, filter;
+}
+
+.statement-word.is-lit {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) rotateX(0deg);
+  filter: blur(0);
+}
+
+.statement-word.is-lit.is-hot {
+  color: var(--ember);
+  font-style: italic;
+}
+
+/* Search / Explorer Cursor Blink */
+.caret-blink {
+  width: 2.5px;
+  height: 1.15em;
+  background: linear-gradient(180deg, var(--cobalt), var(--ember));
+  animation: caretBlink 1s steps(2) infinite;
+}
+
+@keyframes caretBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Studio Architect Portrait Frame */
+.architect-portrait-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-height: min(62svh, 540px);
+  width: 100%;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(22, 26, 36, 0.14);
+  background-color: var(--paper-warm);
+  box-shadow: 0 28px 70px -24px rgba(22, 26, 36, 0.25);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, clip-path;
+}
+
+.architect-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  display: block;
+  will-change: transform;
+}
+
+@media (max-width: 800px) {
+  .architect-portrait-frame {
+    max-height: 48svh;
+  }
+}
+
+/* 3D Cylindrical Showcase Stage */
+.cylinder-stage {
+  perspective: 1250px;
+  transform-style: preserve-3d;
+}
+
+.cylinder-ring {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.cylinder-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  backface-visibility: visible;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+/* Kid-like Animated Resume Robot Guide */
+@keyframes robotHoverBounce {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1.5deg);
+  }
+}
+
+@keyframes robotBlink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes robotArmWave {
+  0%,
+  100% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(18deg);
+  }
+}
+
+.robot-bob {
+  animation: robotHoverBounce 1.9s ease-in-out infinite;
+}
+
+.robot-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: robotBlink 4.2s ease-in-out infinite;
+}
+
+.robot-arm-right {
+  transform-box: fill-box;
+  transform-origin: top left;
+  animation: robotArmWave 1.4s ease-in-out infinite;
+}
+
+.resume-target-active {
+  box-shadow:
+    0 0 0 2px rgba(217, 104, 56, 0.72),
+    0 14px 36px -14px rgba(226, 155, 59, 0.45);
+  background-color: rgba(226, 155, 59, 0.09);
+}
+
+/* Sticky Role Stack */
+.exp-overflow-clip {
+  overflow-x: clip;
+}
+
+.role-sticky-card {
+  position: sticky;
+  top: calc(74px + var(--i) * 14px);
+  transform-origin: top center;
+  will-change: transform, filter;
+}
+
+/* Timeline Spine */
+.timeline-spine-wrap {
+  position: relative;
+}
+
+.timeline-spine-track {
+  position: absolute;
+  left: 6px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(250, 246, 238, 0.14);
+}
+
+.timeline-spine-fill {
+  position: absolute;
+  left: 6px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--cobalt-soft), var(--ember));
+  transform-origin: top;
+  transform: scaleY(var(--p, 0));
+}
+
+.timeline-node {
+  opacity: 0.35;
+  transform: translateX(22px);
+  transition:
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.timeline-node.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.timeline-node-dot {
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ink-deep);
+  border: 2px solid var(--cobalt-soft);
+  transition:
+    background-color 0.45s ease,
+    border-color 0.45s ease,
+    box-shadow 0.45s ease;
+}
+
+.timeline-node.is-visible .timeline-node-dot {
+  background: var(--ember);
+  border-color: var(--paper-elevated);
+  box-shadow: 0 0 0 8px rgba(217, 104, 56, 0.18);
+}
+
+/* 3D Flip Certification Cards */
+.flip-perspective {
+  perspective: 1100px;
+}
+
+.flip-card {
+  height: 224px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
+  cursor: pointer;
+}
+
+.flip-card:hover,
+.flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  padding: 24px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.flip-face-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(145deg, #161a24 0%, #242f45 60%, #4a638d 100%);
+  color: #faf6ee;
+  border: 1px solid rgba(250, 246, 238, 0.18);
+}
+
+/* Kinetic Marquee Ribbon */
+.marquee-track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  animation: marqueeScroll 42s linear infinite;
+}
+
+.marquee-track-reverse {
+  animation-direction: reverse;
+}
+
+@keyframes marqueeScroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Arched Closing Portrait Reveal */
+.portrait-arch-reveal {
+  aspect-ratio: 3 / 4;
+  border-radius: 200px 200px 24px 24px;
+  background: url(/assets/krishi-portrait-arch.jpg) center 30% / cover no-repeat;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.35s cubic-bezier(0.7, 0, 0.2, 1);
+  border: 1px solid rgba(22, 26, 36, 0.18);
+  box-shadow: 0 28px 60px -24px rgba(22, 26, 36, 0.35);
+}
+
+.portrait-arch-reveal.is-revealed,
+.portrait-arch-reveal.is-visible {
+  clip-path: inset(0);
+}
+
+/* Custom Kumo Dual Glass Cursor */
+.glass-cursor-card {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99999;
+  pointer-events: none;
+  padding: 0.6rem 1.25rem;
+  background: rgba(250, 246, 238, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(22, 26, 36, 0.16);
+  border-radius: 9999px;
+  box-shadow: 0 10px 30px rgba(22, 26, 36, 0.16);
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  will-change: transform, opacity;
+  display: none;
+  transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-cursor-card.active {
+  opacity: 1;
+}
+
+.cursor-card-text {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ember);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cursor-card-text .text-primary-ink {
+  color: var(--ink);
+}
+
+.cursor-ring-outline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 42px;
+  height: 42px;
+  border: 1.5px solid rgba(22, 26, 36, 0.45);
+  border-radius: 50%;
+  z-index: 99998;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  will-change: transform, opacity;
+  display: none;
+  transition:
+    opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.28s ease;
+}
+
+.cursor-ring-outline.active {
+  opacity: 1;
+}
+
+.cursor-ring-outline.expanded {
+  border-color: var(--ember);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .glass-cursor-card,
+  .cursor-ring-outline {
+    display: block;
+  }
+}
+
+/* Scroll reveal utility */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  filter: blur(6px);
+  transition:
+    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--d, 0s);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+@media print {
+  header,
+  .cinema-film-grain,
+  .glass-cursor-card,
+  .cursor-ring-outline,
+  .no-print {
+    display: none !important;
+  }
+
+  body,
+  .surface-paper,
+  .surface-cel-dark {
+    background: #ffffff !important;
+    color: #161a24 !important;
+  }
+
+  #resume {
+    padding: 0 !important;
+    border: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .cinema-film-grain {
+    display: none !important;
+  }
+  .kumo-word-inner {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .portrait-arch-reveal {
+    clip-path: inset(0) !important;
+  }
+  .timeline-node {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
